@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Bag — SCENTHAUS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">SCENT<span>HAUS</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="womens.html">Women</a></li>
+        <li><a href="mens.html">Men</a></li>
+        <li><a href="cart.html">Bag</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        <a href="cart.html" class="cart-btn" aria-label="View cart">
+          🛍
+          <span class="cart-badge" id="cartBadge"></span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="womens.html">Women</a>
+    <a href="mens.html">Men</a>
+    <a href="cart.html">Bag</a>
+  </div>
+
+  <div class="page">
+    <div style="max-width:1000px;margin:0 auto;padding:2.5rem 2rem 0">
+      <p class="section-eyebrow">Shopping</p>
+      <h1 style="font-size:clamp(2rem,4vw,3rem);font-family:'Cormorant Garamond',serif;font-weight:300;margin-bottom:2rem">Your Bag</h1>
+    </div>
+
+    <div class="cart-page" id="cartWrap">
+      <!-- Rendered by cart.js -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">SCENT<span>HAUS</span></div>
+        <p>Fine fragrances crafted for those who believe scent is the most personal form of self-expression.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="womens.html">Women's</a></li>
+          <li><a href="mens.html">Men's</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="#">Delivery Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>About</h5>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Scenthaus. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

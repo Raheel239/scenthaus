@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — SCENTHAUS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">SCENT<span>HAUS</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="womens.html">Women</a></li>
+        <li><a href="mens.html">Men</a></li>
+        <li><a href="cart.html">Bag</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        <a href="cart.html" class="cart-btn" aria-label="View cart">
+          🛍
+          <span class="cart-badge" id="cartBadge"></span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="checkout-wrap">
+
+      <!-- Left: Payment -->
+      <div>
+        <h2 class="checkout-title">Checkout</h2>
+
+        <div class="payment-section">
+
+          <!-- Express Pay -->
+          <div>
+            <p style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem">Express Checkout</p>
+            <div class="payment-express">
+              <button class="pay-btn apple" id="applePayBtn" onclick="handleExpressPay('Apple Pay')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.3.05-2.28-1.32-3.11-2.54C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                Pay with Apple Pay
+              </button>
+              <button class="pay-btn google" id="googlePayBtn" onclick="handleExpressPay('Google Pay')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 11.3v2.3h3.7c-.2.9-.7 1.7-1.5 2.2l2.3 1.8c1.4-1.3 2.2-3.2 2.2-5.4 0-.5 0-.9-.1-1.4H12z" fill="#4285F4"/>
+                  <path d="M5.6 14.2L5 14.7l-2.1 1.6C4.2 18.9 7.9 21 12 21c3.2 0 5.9-1 7.8-2.8l-2.3-1.8c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.2H5.6z" fill="#34A853"/>
+                  <path d="M3 7.7C2.4 9 2 10.5 2 12s.4 3 1 4.3l2.6-2C5.2 13.4 5 12.7 5 12s.2-1.4.6-2L3 7.7z" fill="#FBBC04"/>
+                  <path d="M12 5c1.6 0 3 .6 4.1 1.5L18.5 4C16.6 2.3 14.4 1 12 1 7.9 1 4.2 3.1 2.9 6.3L5.6 8.4C6.4 6.1 9 5 12 5z" fill="#EA4335"/>
+                </svg>
+                Pay with Google Pay
+              </button>
+            </div>
+          </div>
+
+          <div class="divider">or pay with card</div>
+
+          <!-- Stripe Notice -->
+          <div class="stripe-notice">
+            <strong>⚡ To activate live payments:</strong><br>
+            Create a free account at <strong>stripe.com</strong>, get your publishable key, and replace <code>YOUR_STRIPE_KEY</code> in <code>js/checkout.js</code>. Apple Pay &amp; Google Pay activate automatically through Stripe.
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <p style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem">Contact</p>
+            <div class="card-form">
+              <div class="form-group">
+                <label class="form-label">Email address</label>
+                <input type="email" class="form-input" placeholder="you@example.com" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery -->
+          <div>
+            <p style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem">Delivery</p>
+            <div class="card-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">First name</label>
+                  <input type="text" class="form-input" placeholder="Jane" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Last name</label>
+                  <input type="text" class="form-input" placeholder="Smith" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-input" placeholder="123 Mayfair Street" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">City</label>
+                  <input type="text" class="form-input" placeholder="London" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Postcode</label>
+                  <input type="text" class="form-input" placeholder="W1K 1AA" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div>
+            <p style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem">Payment</p>
+            <div class="card-form">
+              <div class="form-group">
+                <label class="form-label">Card number</label>
+                <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" id="cardNumber" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Expiry date</label>
+                  <input type="text" class="form-input" placeholder="MM / YY" maxlength="7" id="cardExpiry" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Security code</label>
+                  <input type="text" class="form-input" placeholder="CVV" maxlength="4" id="cardCvc" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Name on card</label>
+                <input type="text" class="form-input" placeholder="Jane Smith" />
+              </div>
+            </div>
+          </div>
+
+          <button class="pay-now-btn" id="payNowBtn" onclick="handleCardPay()">
+            Complete Order
+          </button>
+
+          <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem">
+            🔒 Secure checkout powered by Stripe
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="checkout-summary" id="checkoutSummary">
+        <!-- Rendered by cart.js -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" style="margin-top:3rem">
+    <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:1.5rem 2rem;border:none">
+      <span>© 2024 Scenthaus. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Card number formatting
+    document.getElementById('cardNumber').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g, '').substring(0, 16);
+      this.value = v.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    // Expiry formatting
+    document.getElementById('cardExpiry').addEventListener('input', function() {
+      let v = this.value.replace(/\D/g, '').substring(0, 4);
+      if (v.length >= 2) v = v.substring(0, 2) + ' / ' + v.substring(2);
+      this.value = v;
+    });
+
+    // CVV: digits only
+    document.getElementById('cardCvc').addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').substring(0, 4);
+    });
+
+    function handleExpressPay(method) {
+      showToast(`${method} — connect your Stripe account to activate`);
+    }
+
+    function handleCardPay() {
+      showToast('Connect your Stripe account to process payments');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Women's Fragrances — SCENTHAUS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">SCENT<span>HAUS</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="womens.html">Women</a></li>
+        <li><a href="mens.html">Men</a></li>
+        <li><a href="cart.html">Bag</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        <a href="cart.html" class="cart-btn" aria-label="View cart">
+          🛍
+          <span class="cart-badge" id="cartBadge"></span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="womens.html">Women</a>
+    <a href="mens.html">Men</a>
+    <a href="cart.html">Bag</a>
+  </div>
+
+  <div class="page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-header-inner">
+        <p class="section-eyebrow">Collection</p>
+        <h1>Women's Fragrances</h1>
+        <p>Six signature scents — from delicate florals to deep, smoky orientals.</p>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-bar-inner">
+        <div class="search-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search fragrances…" />
+        </div>
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="floral">Floral</button>
+          <button class="filter-pill" data-filter="oriental">Oriental</button>
+          <button class="filter-pill" data-filter="fruity">Fruity</button>
+          <button class="filter-pill" data-filter="woody">Woody</button>
+          <button class="filter-pill" data-filter="citrus">Citrus</button>
+          <button class="filter-pill" data-filter="green">Green</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Perfume Grid -->
+    <div class="perfume-grid" id="womensGrid">
+      <div id="noResults" class="no-results" style="display:none">
+        No fragrances match your search. <button onclick="document.getElementById('searchInput').value=''; document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active')); document.querySelector('.filter-pill[data-filter=all]').classList.add('active'); document.querySelectorAll('.perfume-card').forEach(c=>c.style.display=''); this.parentElement.style.display='none';" style="color:var(--accent);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;font-size:1rem;">Clear filters</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">SCENT<span>HAUS</span></div>
+        <p>Fine fragrances crafted for those who believe scent is the most personal form of self-expression.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="womens.html">Women's</a></li>
+          <li><a href="mens.html">Men's</a></li>
+          <li><a href="cart.html">Your Bag</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="#">Delivery Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>About</h5>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Ingredients</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Scenthaus. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/perfumes.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGrid('womensGrid', WOMENS_PERFUMES);
+      initFilters(WOMENS_PERFUMES, 'womensGrid');
+    });
+  </script>
+</body>
+</html>
